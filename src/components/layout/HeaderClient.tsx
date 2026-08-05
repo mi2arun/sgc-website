@@ -38,6 +38,15 @@ export default function HeaderClient({ items }: Props) {
     <header className="bg-primary sticky top-0 z-50">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-12">
+          {/* Brand: logo + name */}
+          <Link href="/" className="flex items-center gap-2 shrink-0 mr-3" aria-label="Saradha Gangadharan College — Home">
+            <span className="flex items-center justify-center bg-white rounded-full h-9 w-9 shrink-0 shadow-sm ring-1 ring-white/20">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.png" alt="Saradha Gangadharan College logo" className="h-8 w-8 object-contain" />
+            </span>
+            <span className="text-white font-extrabold text-lg leading-none tracking-tight">SGC</span>
+          </Link>
+
           {/* Desktop Navigation */}
           <nav className="hidden xl:flex items-center gap-0 flex-1">
             {items.map((item) => (
