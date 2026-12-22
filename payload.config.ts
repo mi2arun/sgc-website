@@ -117,25 +117,27 @@ export default buildConfig({
     // own /api/media/file/<name> route (default access control), reading bytes from S3 over
     // the internal endpoint — so media URLs stay relative and no public S3 exposure is needed.
     // forcePathStyle is required for RustFS/MinIO-style stores.
-    ...(process.env.S3_BUCKET
-      ? [
-          s3Storage({
-            collections: {
-              media: true,
-            },
-            bucket: process.env.S3_BUCKET,
-            config: {
-              endpoint: process.env.S3_ENDPOINT || 'http://s3:9000',
-              region: process.env.S3_REGION || 'us-east-1',
-              forcePathStyle: true,
-              credentials: {
-                accessKeyId: process.env.S3_ACCESS_KEY || '',
-                secretAccessKey: process.env.S3_SECRET_KEY || '',
-              },
-            },
-          }),
-        ]
-      : []),
+    // Always register the plugin (never env-gate it out) so its admin upload component
+    // `S3ClientUploadHandler` is always present in importMap.js — in dev AND prod. When
+    // S3_BUCKET is unset, `enabled: false` skips the S3 adapter and media falls back to
+    // local-disk storage, but the client component stays registered so the import map
+    // never drifts between environments (a drift that blanks the prod admin).
+    s3Storage({
+      enabled: Boolean(process.env.S3_BUCKET),
+      collections: {
+        media: true,
+      },
+      bucket: process.env.S3_BUCKET || '',
+      config: {
+        endpoint: process.env.S3_ENDPOINT || 'http://s3:9000',
+        region: process.env.S3_REGION || 'us-east-1',
+        forcePathStyle: true,
+        credentials: {
+          accessKeyId: process.env.S3_ACCESS_KEY || '',
+          secretAccessKey: process.env.S3_SECRET_KEY || '',
+        },
+      },
+    }),
   ],
   secret: process.env.PAYLOAD_SECRET || 'default-secret-change-me',
   typescript: {
