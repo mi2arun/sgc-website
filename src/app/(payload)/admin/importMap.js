@@ -24,9 +24,11 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { default as default_157c7dc2a0e5c5f25b759f4229a30e17 } from '@/components/admin/YoutubeReindex'
+import { default as default_18dd99bfa5d46d6d810c850aa98b96bc } from '@/components/admin/ResultsSync'
+import { default as default_d137427ddd8059ea244af8ed52c3607a } from '@/components/admin/ResultsPublish'
+import { default as default_c068a58ebf67b78595c365baf24ea3b4 } from '@/components/admin/DeleteResultClass'
 import { default as default_90f31796c2814a9c649389f55e32f5c7 } from '@/components/admin/FocusModeToggle'
-import { default as default_youtube_reindex_field } from '@/components/admin/YoutubeReindex'
-import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 export const importMap = {
@@ -56,8 +58,10 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "@/components/admin/YoutubeReindex#default": default_157c7dc2a0e5c5f25b759f4229a30e17,
+  "@/components/admin/ResultsSync#default": default_18dd99bfa5d46d6d810c850aa98b96bc,
+  "@/components/admin/ResultsPublish#default": default_d137427ddd8059ea244af8ed52c3607a,
+  "@/components/admin/DeleteResultClass#default": default_c068a58ebf67b78595c365baf24ea3b4,
   "@/components/admin/FocusModeToggle#default": default_90f31796c2814a9c649389f55e32f5c7,
-  "@/components/admin/YoutubeReindex#default": default_youtube_reindex_field,
-  "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

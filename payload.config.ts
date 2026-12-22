@@ -34,6 +34,10 @@ import { Departments } from './src/collections/Departments'
 import { Courses } from './src/collections/Courses'
 import { Faculty } from './src/collections/Faculty'
 import { Popups } from './src/collections/Popups'
+import { ExamResults } from './src/collections/ExamResults'
+import { ResultClasses } from './src/collections/ResultClasses'
+import { Programmes } from './src/collections/Programmes'
+import { AcademicYears } from './src/collections/AcademicYears'
 import { SiteSettings } from './src/globals/SiteSettings'
 import { Navigation } from './src/globals/Navigation'
 import { FooterContent } from './src/globals/FooterContent'
@@ -65,7 +69,7 @@ export default buildConfig({
       ],
     },
   },
-  collections: [Users, Media, Pages, News, Events, Announcements, Testimonials, Gallery, Placements, Documents, Departments, Courses, Faculty, Popups],
+  collections: [Users, Media, Pages, News, Events, Announcements, Testimonials, Gallery, Placements, Documents, Departments, Courses, Faculty, Popups, Programmes, AcademicYears, ResultClasses, ExamResults],
   globals: [SiteSettings, Navigation, FooterContent],
   endpoints: [
     {
@@ -138,6 +142,12 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'src/payload-types.ts'),
   },
   db: postgresAdapter({
+    // This project manages schema via hand-written SQL in db/migrations (applied by
+    // scripts/migrate.mjs on deploy), NOT Payload's dev auto-push. Push is therefore
+    // off by default: with a prod-like DB it would try to DROP the custom
+    // `schema_migrations` table (which it doesn't own) and prompt on every request.
+    // Opt back into push for quick local prototyping with PAYLOAD_DB_PUSH=true.
+    push: process.env.PAYLOAD_DB_PUSH === 'true',
     pool: {
       connectionString: process.env.DATABASE_URL,
     },
